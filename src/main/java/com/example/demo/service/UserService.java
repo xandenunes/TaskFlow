@@ -1,5 +1,6 @@
 package com.example.demo.service;
 
+import com.example.demo.dto.UserResponse;
 import com.example.demo.entity.User;
 import com.example.demo.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,18 +27,18 @@ public class UserService {
         return userRepository.findById(id);
     }
 
-    public User createUser(User user) {
-        // Você pode adicionar validações ou lógicas de negócio aqui antes de salvar
-        return userRepository.save(user);
+    public User createUser(UserResponse user) {
+        User newUser = new User(user.getUsername(),user.getEmail(),user.getPassword());
+        return userRepository.save(newUser);
     }
 
-    public User updateUser(Long id, User userDetails) {
+    public User updateUser(Long id, UserResponse userDetails) {
         Optional<User> optionalUser = userRepository.findById(id);
         if (optionalUser.isPresent()) {
             User existingUser = optionalUser.get();
             existingUser.setUsername(userDetails.getUsername());
             existingUser.setEmail(userDetails.getEmail());
-            // Você pode adicionar mais campos para atualização
+            existingUser.setPassword(userDetails.getPassword());
             return userRepository.save(existingUser);
         } else {
             // Lançar uma exceção ou retornar null/Optional.empty()
