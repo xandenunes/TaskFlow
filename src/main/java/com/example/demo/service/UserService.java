@@ -28,7 +28,8 @@ public class UserService {
     }
 
     public User createUser(UserResponse user) {
-        User newUser = new User(user.getUsername(),user.getEmail(),user.getPassword());
+        //User newUser = UserMapper.INSTANCE.userResponseToUser(user); -> usando o mapper
+        User newUser = new User(user); //nao usa o mapper pq tem o cripitografia da senha
         return userRepository.save(newUser);
     }
 
