@@ -17,8 +17,7 @@ import javax.validation.constraints.Email;
 
 @Getter
 @Setter
-@Data
-@Entity(name="user")
+@Entity(name="usuario")
 @NoArgsConstructor
 @DynamicUpdate
 public class User extends Encryption {
@@ -40,10 +39,42 @@ public class User extends Encryption {
         this.password = encryption(password);
     }
 //-> nao sei se a cripitografia esta sendo feita nos lugares certos
-    public User (UserResponse userResponse) {
+    public User (UserResponse dto) {
         this.id = null;
-        this.username = userResponse.getUsername();
-        this.email = userResponse.getEmail();
-        this.password = encryption(userResponse.getPassword());
+        this.username = dto.getUsername();
+        this.email = dto.getEmail();
+        this.password = encryption(dto.getPassword());
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
     }
 }

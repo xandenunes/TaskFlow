@@ -2,6 +2,7 @@ package com.example.demo.service;
 
 import com.example.demo.dto.UserResponse;
 import com.example.demo.entity.User;
+import com.example.demo.exception.NotFoundException;
 import com.example.demo.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -23,8 +24,9 @@ public class UserService {
         return users;
     }
 
-    public Optional<User> getUserById(Long id) {
-        return userRepository.findById(id);
+    public Optional<User> getUserByUsername(String username) {
+        return Optional.ofNullable(userRepository.findByUsername(username)
+                .orElseThrow(() -> new NotFoundException("Não existe usuário com esse login= " + username)));
     }
 
     public User createUser(UserResponse user) {
@@ -33,26 +35,17 @@ public class UserService {
         return userRepository.save(newUser);
     }
 
-    public User updateUser(Long id, UserResponse userDetails) {
-        Optional<User> optionalUser = userRepository.findById(id);
-        if (optionalUser.isPresent()) {
+    public User updateUser(String username, UserResponse userDetails) {
+        Optional<User> optionalUser = getUserByUsername(username);
             User existingUser = optionalUser.get();
             existingUser.setUsername(userDetails.getUsername());
             existingUser.setEmail(userDetails.getEmail());
             existingUser.setPassword(userDetails.getPassword());
             return userRepository.save(existingUser);
-        } else {
-            // Lançar uma exceção ou retornar null/Optional.empty()
-            throw new RuntimeException("User not found with id " + id);
-        }
     }
 
-    public void deleteUser(Long id) {
-        if (userRepository.existsById(id)) {
-            userRepository.deleteById(id);
-        } else {
-            throw new RuntimeException("User not found with id " + id);
-        }
-
+    public void deleteUser(String username) {
+        Optional<User> user = getUserByUsername(username);
+            userRepository.deleteById(user.get().getId());
     }
 }
