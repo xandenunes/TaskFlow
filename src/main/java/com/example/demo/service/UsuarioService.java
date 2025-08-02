@@ -1,6 +1,7 @@
 package com.example.demo.service;
 
 import com.example.demo.config.Encryption;
+import com.example.demo.config.SecurityConfig;
 import com.example.demo.dto.UsuarioRequest;
 import com.example.demo.dto.UsuarioResponse;
 import com.example.demo.entity.Usuario;
@@ -18,6 +19,9 @@ import java.util.stream.Collectors;
 
 @Service
 public class UsuarioService {
+
+    @Autowired
+    SecurityConfig securityConfig;
 
     @Autowired
     UsuarioRepository userRepository;
@@ -39,6 +43,7 @@ public class UsuarioService {
     }
 
     public UsuarioResponse createUser(UsuarioRequest user) {
+        user.setPassword(securityConfig.passwordEncoder().encode(user.getPassword()));
         Usuario newUsuario = new Usuario(user);
         return save(newUsuario);
     }
