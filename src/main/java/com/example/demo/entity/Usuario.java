@@ -13,8 +13,6 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.validation.constraints.Email;
 
-@Getter
-@Setter
 @Entity(name="usuario")
 @DynamicUpdate
 public class Usuario extends Encryption {
