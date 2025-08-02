@@ -31,5 +31,14 @@ public class AuthenticationService implements UserDetailsService {
 
         );
     }
+     //permissoes com tabela no banco (na hora de pegar o user pegou a role tb)
+//            return new org.springframework.security.core.userdetails.User(
+//                    user.getUsername(),
+//                    user.getPassword(),
+//                    user.getRoles().stream()
+//                        .map(role -> new SimpleGrantedAuthority("ROLE_" + role))
+//            .collect(Collectors.toList())
+//            );
+
 
 }

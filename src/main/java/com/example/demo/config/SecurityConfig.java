@@ -42,6 +42,7 @@ public class SecurityConfig {
         return http.build();
     }
 
+    //para setar as configurações sem precisar de acessar o banco
 //    @Bean
 //    public UserDetailsService userDetailsService (){
 //        UserDetails user1 = User.withDefaultPasswordEncoder()
