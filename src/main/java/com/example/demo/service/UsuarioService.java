@@ -41,11 +41,12 @@ public class UsuarioService {
 
     public Usuario updateUser(String username, UsuarioResponse userDetails) {
         Optional<Usuario> optionalUser = getUserByUsername(username);
-            Usuario existingUsuario = optionalUser.get();
-            existingUsuario.setUsername(userDetails.getUsername());
-            existingUsuario.setEmail(userDetails.getEmail());
-            existingUsuario.setPassword(userDetails.getPassword());
-            return userRepository.save(existingUsuario);
+        Usuario existingUsuario = optionalUser.get();
+        existingUsuario.setUsername(userDetails.getUsername());
+        //existingUsuario.setEmail(userDetails.getEmail() ? userDetails.getEmail() != null : existingUsuario.getEmail();
+        existingUsuario.setEmail(userDetails.getEmail());
+        existingUsuario.setPassword(userDetails.getPassword());
+        return userRepository.save(existingUsuario);
     }
 
     public void deleteUser(String username) {
