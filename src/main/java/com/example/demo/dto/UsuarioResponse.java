@@ -1,7 +1,6 @@
 package com.example.demo.dto;
 
-import com.example.demo.entity.User;
-import lombok.AllArgsConstructor;
+import com.example.demo.entity.Usuario;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -9,8 +8,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-@AllArgsConstructor
-public class UserResponse {
+public class UsuarioResponse {
 
     private String username;
 
@@ -18,10 +16,16 @@ public class UserResponse {
 
     private String password;
 
-    public UserResponse(User user) {
-        this.username = user.getUsername();
-        this.email = user.getEmail();
-        this.password = user.getPassword();
+    public UsuarioResponse(Usuario usuario) {
+        this.username = usuario.getUsername();
+        this.email = usuario.getEmail();
+        this.password = usuario.getPassword();
+    }
+
+    public UsuarioResponse(String username, String email, String password) {
+        this.username = username;
+        this.email = email;
+        this.password = password;
     }
 
     public String getUsername() {

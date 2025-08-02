@@ -1,9 +1,8 @@
 package com.example.demo.entity;
 
 import com.example.demo.config.Encryption;
-import com.example.demo.dto.UserResponse;
+import com.example.demo.dto.UsuarioResponse;
 import com.sun.istack.NotNull;
-import lombok.Data;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -18,9 +17,8 @@ import javax.validation.constraints.Email;
 @Getter
 @Setter
 @Entity(name="usuario")
-@NoArgsConstructor
 @DynamicUpdate
-public class User extends Encryption {
+public class Usuario extends Encryption {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -32,18 +30,21 @@ public class User extends Encryption {
     @NotNull
     private String password;
 
-    public User(Long id, String username, String email, String password) {
+    public Usuario(Long id, String username, String email, String password) {
         this.id = id;
         this.username = username;
         this.email = email;
         this.password = encryption(password);
     }
 //-> nao sei se a cripitografia esta sendo feita nos lugares certos
-    public User (UserResponse dto) {
+    public Usuario(UsuarioResponse dto) {
         this.id = null;
         this.username = dto.getUsername();
         this.email = dto.getEmail();
         this.password = encryption(dto.getPassword());
+    }
+
+    public Usuario() {
     }
 
     public Long getId() {
