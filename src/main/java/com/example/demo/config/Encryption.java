@@ -12,5 +12,8 @@ public class Encryption {
         String hashedPassword = BCrypt.hashpw(password, BCrypt.gensalt());
         return hashedPassword;
     }
-//    BCrypt.checkpw(enteredPasswordAttempt, hashedPassword)
+
+    public static boolean check(String enteredPasswordAttempt, String hashedPassword){
+        return BCrypt.checkpw(enteredPasswordAttempt, hashedPassword);
+    }
 }

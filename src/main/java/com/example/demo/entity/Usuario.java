@@ -1,10 +1,9 @@
 package com.example.demo.entity;
 
 import com.example.demo.config.Encryption;
-import com.example.demo.dto.UsuarioResponse;
+import com.example.demo.dto.UsuarioRequest;
 import com.sun.istack.NotNull;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.DynamicUpdate;
 
@@ -37,7 +36,7 @@ public class Usuario extends Encryption {
         this.password = encryption(password);
     }
 //-> nao sei se a cripitografia esta sendo feita nos lugares certos
-    public Usuario(UsuarioResponse dto) {
+    public Usuario(UsuarioRequest dto) {
         this.id = null;
         this.username = dto.getUsername();
         this.email = dto.getEmail();

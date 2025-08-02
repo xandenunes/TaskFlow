@@ -1,31 +1,27 @@
 package com.example.demo.dto;
 
-import com.example.demo.entity.Usuario;
-import lombok.Getter;
+import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 
-@Getter
-@Setter
+import javax.validation.constraints.Email;
+import javax.validation.constraints.NotNull;
+
+@AllArgsConstructor
 @NoArgsConstructor
 public class UsuarioResponse {
+
+    private Long id;
 
     private String username;
 
     private String email;
 
-    private String password;
-
-    public UsuarioResponse(Usuario usuario) {
-        this.username = usuario.getUsername();
-        this.email = usuario.getEmail();
-        this.password = usuario.getPassword();
+    public Long getId() {
+        return id;
     }
 
-    public UsuarioResponse(String username, String email, String password) {
-        this.username = username;
-        this.email = email;
-        this.password = password;
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getUsername() {
@@ -42,13 +38,5 @@ public class UsuarioResponse {
 
     public void setEmail(String email) {
         this.email = email;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
     }
 }
