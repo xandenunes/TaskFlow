@@ -2,7 +2,6 @@ package com.example.demo.entity;
 
 import com.example.demo.config.Encryption;
 import com.example.demo.dto.UsuarioRequest;
-import com.sun.istack.NotNull;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.DynamicUpdate;
@@ -12,6 +11,8 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.validation.constraints.Email;
+import javax.validation.constraints.NotNull;
+import java.util.List;
 
 @Entity(name="usuario")
 @DynamicUpdate
@@ -26,19 +27,20 @@ public class Usuario extends Encryption {
     private String email;
     @NotNull
     private String password;
+//    @NotNull
+//    private List<String> roles;
 
     public Usuario(Long id, String username, String email, String password) {
         this.id = id;
         this.username = username;
         this.email = email;
-        this.password = encryption(password);
+        this.password = password;
     }
-//-> nao sei se a cripitografia esta sendo feita nos lugares certos
     public Usuario(UsuarioRequest dto) {
         this.id = null;
         this.username = dto.getUsername();
         this.email = dto.getEmail();
-        this.password = encryption(dto.getPassword());
+        this.password = dto.getPassword();
     }
 
     public Usuario() {
@@ -75,4 +77,6 @@ public class Usuario extends Encryption {
     public void setPassword(String password) {
         this.password = password;
     }
+
+
 }
