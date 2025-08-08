@@ -5,6 +5,7 @@ import lombok.NoArgsConstructor;
 
 import javax.validation.constraints.Email;
 import javax.validation.constraints.NotNull;
+import java.util.List;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -15,6 +16,8 @@ public class UsuarioResponse {
     private String username;
 
     private String email;
+
+    private List<TarefaResponse> tarefas;
 
     public Long getId() {
         return id;
@@ -38,5 +41,13 @@ public class UsuarioResponse {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public List<TarefaResponse> getTarefas() {
+        return tarefas;
+    }
+
+    public void setTarefas(List<TarefaResponse> tarefas) {
+        this.tarefas = tarefas;
     }
 }

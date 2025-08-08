@@ -1,0 +1,16 @@
+package com.example.demo.exception;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.ResponseStatus;
+
+@ResponseStatus(
+        value = HttpStatus.UNAUTHORIZED)
+public class UnAutorizationException extends RuntimeException {
+    public UnAutorizationException() {
+        super("Não encontrado");
+    }
+
+    public UnAutorizationException(String message) {
+        super(message);
+    }
+}

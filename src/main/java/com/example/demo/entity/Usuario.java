@@ -6,10 +6,7 @@ import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.DynamicUpdate;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
+import javax.persistence.*;
 import javax.validation.constraints.Email;
 import javax.validation.constraints.NotNull;
 import java.util.List;
@@ -20,27 +17,26 @@ public class Usuario extends Encryption {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     @NotNull
     private String username;
+
     @NotNull
     @Email
     private String email;
+
     @NotNull
     private String password;
-//    @NotNull
-//    private List<String> roles;
 
-    public Usuario(Long id, String username, String email, String password) {
+    @OneToMany(mappedBy = "usuario", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    private List<Tarefa> tarefas;
+
+    public Usuario(Long id, String username, String email, String password, List<Tarefa> tarefas) {
         this.id = id;
         this.username = username;
         this.email = email;
         this.password = password;
-    }
-    public Usuario(UsuarioRequest dto) {
-        this.id = null;
-        this.username = dto.getUsername();
-        this.email = dto.getEmail();
-        this.password = dto.getPassword();
+        this.tarefas = tarefas;
     }
 
     public Usuario() {
@@ -78,5 +74,11 @@ public class Usuario extends Encryption {
         this.password = password;
     }
 
+    public List<Tarefa> getTarefas() {
+        return tarefas;
+    }
 
+    public void setTarefas(List<Tarefa> tarefas) {
+        this.tarefas = tarefas;
+    }
 }
