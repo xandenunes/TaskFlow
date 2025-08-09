@@ -6,7 +6,7 @@ porta:8080
 
 Autorization/basic Auth:
 
-    Usermane: ADM
+    Usermane: Usuario
 
     Senha: senha
 
