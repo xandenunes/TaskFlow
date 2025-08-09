@@ -8,8 +8,9 @@ Autorization/basic Auth:
 
     Usermane: Usuario
 
-    Senha: senha
-
+    Senha: sen
+    
+Link do swagger : http://localhost:8080/swagger-ui.html
 
 ### CI/CD with Auto DevOps
 
