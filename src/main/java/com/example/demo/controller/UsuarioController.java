@@ -21,7 +21,7 @@ import java.util.Optional;
 public class UsuarioController {
 
     private final UsuarioService usuarioService;
-
+    //outra forma de usar o @Autowired (qual é melhor?)
     @Autowired
     public UsuarioController(UsuarioService usuarioService) {
         this.usuarioService = usuarioService;
@@ -29,27 +29,16 @@ public class UsuarioController {
 
     // GET /api/users
     @GetMapping
-    public ResponseEntity getAllUsers() {
-        List<UsuarioResponse> usuarios;
-        try{
-            usuarios = usuarioService.getAllUsers();
-        }catch (RuntimeException e){
-            return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
-        }
-        return new ResponseEntity<>(usuarios, HttpStatus.OK);
+    public List<UsuarioResponse> getAllUsers() {
+        return usuarioService.getAllUsers();
     }
 
     // GET /api/users/{id}
     @GetMapping("/getUsuarioByUsername")
-    public ResponseEntity<UsuarioResponse> getUserByUsername(@PathParam ("username")String username) {
-        UsuarioResponse user = UsuarioMapper.INSTANCE.usuarioResponseToUsuarioEntity(usuarioService.getUserByUsername(username).get());
-        return new ResponseEntity<>(user, HttpStatus.OK);
-    }
-
-    @GetMapping("/signIn")
-    public ResponseEntity<UsuarioResponse> signIn(@PathParam ("login")String login, @PathParam ("senha")String senha) {
-        UsuarioResponse user = usuarioService.signIn(login,senha);
-        return new ResponseEntity<>(user, HttpStatus.OK);
+    @ResponseStatus(HttpStatus.OK)
+    public UsuarioResponse getUserByUsername() {
+        UsuarioResponse user = UsuarioMapper.INSTANCE.usuarioEntityToUsuarioResponse(usuarioService.getUsuarioAuth());
+        return user;
     }
 
     // POST /api/users
