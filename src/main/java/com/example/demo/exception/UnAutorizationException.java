@@ -4,7 +4,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ResponseStatus;
 
 @ResponseStatus(
-        value = HttpStatus.UNAUTHORIZED)
+        value = HttpStatus.FORBIDDEN)
 public class UnAutorizationException extends RuntimeException {
     public UnAutorizationException() {
         super("Não encontrado");
