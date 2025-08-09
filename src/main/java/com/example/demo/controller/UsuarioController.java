@@ -36,8 +36,8 @@ public class UsuarioController {
     // GET /api/users/{id}
     @GetMapping("/getUsuarioByUsername")
     @ResponseStatus(HttpStatus.OK)
-    public UsuarioResponse getUserByUsername(@PathParam ("username")String username) {
-        UsuarioResponse user = UsuarioMapper.INSTANCE.usuarioEntityToUsuarioResponse(usuarioService.getUserByUsername(username).get());
+    public UsuarioResponse getUserByUsername() {
+        UsuarioResponse user = UsuarioMapper.INSTANCE.usuarioEntityToUsuarioResponse(usuarioService.getUsuarioAuth());
         return user;
     }
 

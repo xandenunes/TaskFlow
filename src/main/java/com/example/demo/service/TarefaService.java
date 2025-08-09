@@ -59,26 +59,20 @@ public class TarefaService {
 
     public void deletar(Long id) {
         Tarefa tarefa =buscarPorId(id).get();
-        if (UsuarioValidator.validaUsuarioAuth(tarefa.getUsuario().getUsername())){
-            tarefaRepository.deleteById(id);
-        }
-        else {
-            throw new UnAutorizationException("voce nao tem permissão de para modificar a tarefa de outro usuario");
-        }
+        UsuarioValidator.validaUsuarioAuth(tarefa.getUsuario().getUsername());
+        tarefaRepository.deleteById(id);
+
     }
 
     public TarefaResponse save(Tarefa tarefa) {
-        if (tarefa.getId() == null || UsuarioValidator.validaUsuarioAuth(tarefa.getUsuario().getUsername())){
-            try{
-                Tarefa entity = tarefaRepository.save(tarefa);
-                return TarefaMapper.INSTANCE.tarefaEntityToTarefaResponse(entity);
-            } catch (DataIntegrityViolationException e) {
-                throw new NotFoundException("tarefa ja existente");
-            }
+        if (tarefa.getId() != null){
+            UsuarioValidator.validaUsuarioAuth(tarefa.getUsuario().getUsername());
         }
-        else {
-            throw new UnAutorizationException("voce nao tem permissão de para modificar a tarefa de outro usuario");
+        try{
+            Tarefa entity = tarefaRepository.save(tarefa);
+            return TarefaMapper.INSTANCE.tarefaEntityToTarefaResponse(entity);
+        } catch (DataIntegrityViolationException e) {
+            throw new NotFoundException("tarefa ja existente");
         }
-
     }
 }
