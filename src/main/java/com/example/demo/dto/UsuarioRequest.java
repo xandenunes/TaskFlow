@@ -37,6 +37,15 @@ public class UsuarioRequest {
         this.password = password;
     }
 
+    public Usuario toModel() {
+        Usuario usuario = new Usuario();
+        usuario.setEmail(this.email);
+        usuario.setUsername(this.username);
+        usuario.setPassword(this.password);
+
+        return usuario;
+    }
+
     public String getUsername() {
         return username;
     }
